@@ -9131,5 +9131,25 @@ body::before,body::after,
 @media(max-width:639px){
  html.ios-safari-edge-zero.natural-mobile body .shell.shell.shell.shell.shell.shell .content.content.content.content{padding-top:8px!important;}
 }
-</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6142d9e795fb94a',t:'MTc5NTgxNDQ0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6142d9e795fb94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</style>
+<style>
+.panel-edge-blur{position:fixed;left:0;right:0;pointer-events:none!important;z-index:90;background:transparent;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.panel-edge-blur--top{top:0;mask-image:linear-gradient(to bottom,#000 0%,#000 35%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 35%,transparent 100%);}
+.panel-edge-blur--bottom{bottom:0;mask-image:linear-gradient(to top,#000 0%,#000 35%,transparent 100%);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 35%,transparent 100%);}
+html:not(.natural-mobile) .panel-edge-blur,html.mobile-nav-active .panel-edge-blur{display:none!important;}
+@media(min-width:640px){.panel-edge-blur{display:none!important;}}
+</style>
+<script>
+(()=>{
+ const top=document.createElement('div'),bottom=document.createElement('div');
+ top.className='panel-edge-blur panel-edge-blur--top';bottom.className='panel-edge-blur panel-edge-blur--bottom';
+ for(const e of [top,bottom]){e.setAttribute('aria-hidden','true');document.body.append(e);}
+ let frame=0;function measure(){frame=0;if(innerWidth>=640)return;const head=document.querySelector('.head-bar>.head'),dock=document.querySelector('.side:not(.mobile-menu-open)>.brand');if(!head||!dock){top.hidden=bottom.hidden=true;return;}top.hidden=bottom.hidden=false;const h=head.getBoundingClientRect(),d=dock.getBoundingClientRect();top.style.height=Math.max(0,h.top+h.height/2)+'px';bottom.style.height=Math.max(0,innerHeight-d.top-d.height/2)+'px';}
+ function schedule(){if(!frame)frame=requestAnimationFrame(measure);}
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);if(visualViewport){visualViewport.addEventListener('resize',schedule);visualViewport.addEventListener('scroll',schedule);}
+ const observer=new MutationObserver(schedule);observer.observe(document.getElementById('root')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ setTimeout(schedule,100);setTimeout(schedule,900);schedule();
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61436efd9fbb94a',t:'MTc5NTgxNDgyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61436efd9fbb94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
