@@ -9131,35 +9131,5 @@ body::before,body::after,
 @media(max-width:639px){
  html.ios-safari-edge-zero.natural-mobile body .shell.shell.shell.shell.shell.shell .content.content.content.content{padding-top:8px!important;}
 }
-</style><script>(()=>{
- const NS='http://www.w3.org/2000/svg', records=new Map();let serial=0,frame=0;
- const svg=document.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.cssText='position:absolute;pointer-events:none;overflow:hidden';svg.setAttribute('aria-hidden','true');const defs=document.createElementNS(NS,'defs');svg.append(defs);document.body.append(svg);
- function node(name,attrs,parent){const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;}
- function create(el){const id='edge-source-bands-'+serial++,filter=node('filter',{id,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'},defs);
- node('feGaussianBlur',{in:'SourceGraphic',stdDeviation:5,result:'blurred',edgeMode:'duplicate'},filter);
- const bands=[];
- for(let i=0;i<18;i++)bands.push(node('feFlood',{'flood-color':'white','flood-opacity':0,x:0,y:0,width:1,height:1,result:'band'+i},filter));
- const merge=node('feMerge',{result:'zones'},filter);bands.forEach((_,i)=>node('feMergeNode',{in:'band'+i},merge));
- node('feComposite',{in:'SourceGraphic',in2:'zones',operator:'out',result:'sharp'},filter);
- node('feComposite',{in:'blurred',in2:'zones',operator:'in',result:'soft'},filter);
- node('feComposite',{in:'sharp',in2:'soft',operator:'arithmetic',k1:0,k2:1,k3:1,k4:0},filter);
- const record={filter,bands,id,active:false,key:''};records.set(el,record);return record;}
- function update(){frame=0;const active=innerWidth<640&&!document.querySelector('.side.mobile-menu-open');const head=document.querySelector('.head-bar>.head'),dock=document.querySelector('.side>.brand');if(!head||!dock)return;
- const h=head.getBoundingClientRect(),d=dock.getBoundingClientRect(),top=h.top+h.height/2,bottom=d.top+d.height/2;
- const candidates=document.querySelectorAll('.widget,.list-wrap>.list-card,.settings-results>.admin-panel');
- for(const el of candidates){const r=el.getBoundingClientRect();let rec=records.get(el);const needed=active&&r.bottom>0&&r.top<innerHeight&&(r.top<top||r.bottom>bottom);
- if(!needed){if(rec&&rec.active){el.style.removeProperty('filter');rec.active=false;}continue;}
- rec=rec||create(el);const key=[Math.round(r.top),Math.round(r.width),Math.round(r.height),Math.round(top),Math.round(bottom),innerHeight].join();
- if(rec.key!==key){rec.key=key;const W=r.width,H=r.height;for(const [k,v] of Object.entries({x:0,y:0,width:W,height:H}))rec.filter.setAttribute(k,v);
- function band(i,screenStart,screenEnd,alpha){let a=Math.max(0,screenStart-r.top),b=Math.min(H,screenEnd-r.top);const e=rec.bands[i];e.setAttribute('y',Math.max(0,a));e.setAttribute('width',W);e.setAttribute('height',Math.max(0,b-a));e.setAttribute('flood-opacity',b>a?alpha:0);}
- band(0,-100000,0,1);band(1,innerHeight,100000,1);
- for(let i=0;i<8;i++){let p=i/8,q=(i+1)/8;band(2+i,p*top,q*top,Math.pow(1-(p+q)/2,0.7));band(10+i,bottom+p*(innerHeight-bottom),bottom+q*(innerHeight-bottom),Math.pow((p+q)/2,0.7));}}
- if(!rec.active){el.style.setProperty('filter','url("#'+rec.id+'")','important');rec.active=true;}}
- for(const [el,rec] of records)if(!el.isConnected){rec.filter.remove();records.delete(el);}
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(update);}
- addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);if(window.visualViewport)visualViewport.addEventListener('resize',schedule);
- new MutationObserver(schedule).observe(document.getElementById('root'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});setTimeout(schedule,1000);schedule();
-})();
-</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6144e06af6fb94a',t:'MTc5NTgxNTc2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6144e06af6fb94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6142d9e795fb94a',t:'MTc5NTgxNDQ0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6142d9e795fb94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
