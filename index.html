@@ -8508,32 +8508,9 @@ body.menu-reordering,body.menu-reordering * {cursor:grabbing !important;user-sel
 :root body .order-view>.dir-pop-foot>.btn {gap:calc(8 * var(--unit)) !important;display:block !important;text-align:center !important;}
 :root body .order-view>.dir-pop-foot>.btn>span {display:block !important;width:100% !important;text-align:center !important;}
 :root body .order-view .request-status-bar {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
-/* V2: единая компоновка действий без наследования grid-column из разделов. */
-:root body .dir-pop:has(.team-identity)>.dir-pop-foot {
- display:grid !important;grid-template-columns:1fr !important;
- gap:calc(8 * var(--unit)) !important;
-}
-:root body .dir-pop:has(.team-identity)>.dir-pop-foot>button,
-:root body .dir-pop:has(.company-identity:not(.team-identity))>.dir-pop-foot>button,
-:root body .seo-meta-editor>.dir-pop-foot>button,
-:root body .offer-review>.dir-pop-foot>button {
- grid-column:auto !important;grid-row:auto !important;
-}
-@media(min-width:640px) {
- :root body .dir-pop:has(.company-identity:not(.team-identity))>.dir-pop-foot,
- :root body .seo-meta-editor>.dir-pop-foot,
- :root body .offer-review>.dir-pop-foot {
-  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  gap:calc(8 * var(--unit)) !important;
- }
-}
-/* Единая высота строк статуса, не зависящая от rem базовой темы. */
-:root body :is(.order-view,.inquiry-view) .request-status-step {
- gap:calc(8 * var(--unit)) !important;
-}
 
 </style>
-</head>
+<meta name="theme-color" content="#1c1c1e"></head>
 <body>
 <div id="root"></div>
 <script>
@@ -8867,18 +8844,11 @@ new MutationObserver(mount).observe(document.body,{childList:true,subtree:true})
 let replay=null,pendingBulk=false,frame=0;
 const active=()=>document.querySelector('.selection-toggle[aria-pressed="true"]');
 function exitBulk(){const button=active();if(button)button.click();pendingBulk=false;}
-function afterSuccessfulRemoval(nodes){
- if(!nodes.length)return;
- let observer,timer;
- const check=()=>{if(nodes.every(e=>!e.isConnected||!e.classList.contains('is-selected'))){observer.disconnect();clearTimeout(timer);exitBulk();}};
- observer=new MutationObserver(check);observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
- timer=setTimeout(()=>observer.disconnect(),5000);requestAnimationFrame(check);
-}
 function confirmDelete(button){
  const scrim=document.createElement('div');scrim.className='pop-scrim';
  scrim.innerHTML='<form class="dir-pop folder-name-dialog deletion-confirmation" role="dialog" aria-modal="true" aria-label="Подтверждение удаления"><div class="dir-pop-head"><b>Удалить?</b></div><div class="dir-pop-body"><p style="margin:0;font:400 calc(12 * var(--unit))/1.4 system-ui">Вы действительно хотите удалить выбранные объекты?</p></div><div class="dir-pop-foot"><button class="btn" type="submit">Удалить</button><button class="btn" type="button">Отмена</button></div></form>';
  document.body.append(scrim);const cancel=()=>scrim.remove();scrim.querySelector('[type=button]').onclick=cancel;scrim.onclick=e=>{if(e.target===scrim)cancel()};scrim.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();cancel()}};
- scrim.querySelector('form').onsubmit=e=>{e.preventDefault();const bulk=!!active(),selected=bulk?[...document.querySelectorAll(".is-selected")]:[];scrim.remove();replay=button;button.click();replay=null;if(bulk)afterSuccessfulRemoval(selected);};scrim.querySelector('[type=button]').focus();
+ scrim.querySelector('form').onsubmit=e=>{e.preventDefault();const bulk=!!active();scrim.remove();replay=button;button.click();replay=null;if(bulk)requestAnimationFrame(()=>requestAnimationFrame(exitBulk));};scrim.querySelector('[type=button]').focus();
 }
  document.addEventListener('click',e=>{
  const button=e.target.closest('button,[role="menuitem"]');if(!button||button.disabled)return;
@@ -8903,5 +8873,41 @@ const scrim=document.createElement('div');scrim.className='pop-scrim fact-editor
 scrim.innerHTML='<form class="dir-pop folder-name-dialog" role="dialog" aria-modal="true"><div class="dir-pop-head"><b>Показатель '+(index+1)+'</b></div><div class="dir-pop-body"><input class="input" aria-label="Цифра" placeholder="Значение · до 10 знаков" maxlength="10"><input class="input" aria-label="Пояснение" placeholder="Подпись · до 50 знаков" maxlength="50"></div><div class="dir-pop-foot"><button class="btn" type="submit">Сохранить</button><button class="btn" type="button">Отмена</button></div></form>';
 const inputs=scrim.querySelectorAll('input');inputs[0].value=fact.value||'';inputs[1].value=fact.explanation||'';const close=v=>{scrim.remove();resolve(v)};scrim.querySelector('form').onsubmit=e=>{e.preventDefault();close({value:inputs[0].value.trim(),explanation:inputs[1].value.trim()})};scrim.querySelector('[type=button]').onclick=()=>close(null);scrim.onclick=e=>{if(e.target===scrim)close(null)};scrim.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();close(null)}};document.body.append(scrim);inputs[0].focus();
 });
-</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61353b59af6b94a',t:'MTc5NTgwNTUxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61353b59af6b94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</script><style>
+/* Only the outer canvas changes; component geometry and colours are preserved. */
+:root {--bg:#1c1c1e;}
+html,body,#root,:root body .shell,:root body .shell>.main {background-color:#1c1c1e!important;}
+body::before,body::after,
+:root body .shell .head-bar::before,:root body .shell .head-bar::after,
+:root body .shell .head-top-frost,:root body .shell .head-bottom-frost,
+:root body .shell .side::before,:root body .shell .side::after {
+ content:none!important;display:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+</style><style>
+/* No residual black frost or gradients around header and dock. */
+:root body .shell.shell .head-bar.head-bar {
+ background:transparent!important;background-image:none!important;
+ box-shadow:none!important;filter:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+:root body .shell.shell .head-bar.head-bar::before,
+:root body .shell.shell .head-bar.head-bar::after,
+:root body .shell.shell .head-bar>.head.head::before,
+:root body .shell.shell .head-bar>.head.head::after,
+:root body .shell.shell .side.side::before,
+:root body .shell.shell .side.side::after {
+ content:none!important;display:none!important;background:none!important;box-shadow:none!important;
+}
+@media(max-width:1279px){
+ :root body .shell.shell .side.side:not(.mobile-menu-open){
+ background:transparent!important;background-image:none!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ :root body .shell.shell .head-bar>.head.head,
+ :root body .shell.shell .side.side:not(.mobile-menu-open)>.brand {
+ background:#161616!important;background-image:none!important;
+ border-radius:var(--radius-card)!important;
+ }
+}
+</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6139e40eaf5b94a',t:'MTc5NTgwODU2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6139e40eaf5b94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
