@@ -9131,31 +9131,17 @@ body::before,body::after,
 @media(max-width:639px){
  html.ios-safari-edge-zero.natural-mobile body .shell.shell.shell.shell.shell.shell .content.content.content.content{padding-top:8px!important;}
 }
-</style>
-<style>
-.panel-edge-blur{position:fixed;left:0;right:0;pointer-events:none!important;z-index:90;background:transparent;}
-.panel-edge-blur--top{top:0;} .panel-edge-blur--top>.panel-edge-glass{mask-image:linear-gradient(to bottom,#000 0%,#000 35%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 35%,transparent 100%);}
-.panel-edge-blur--bottom{bottom:0;} .panel-edge-blur--bottom>.panel-edge-glass{mask-image:linear-gradient(to top,#000 0%,#000 35%,transparent 100%);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 35%,transparent 100%);}
-html:not(.natural-mobile) .panel-edge-blur,html.mobile-nav-active .panel-edge-blur{display:none!important;}
-@media(min-width:640px){.panel-edge-blur{display:none!important;}}
-</style>
-<script>
-(()=>{
- const top=document.createElement('div'),bottom=document.createElement('div');
- top.className='panel-edge-blur panel-edge-blur--top';bottom.className='panel-edge-blur panel-edge-blur--bottom';for(const host of [top,bottom]){const glass=document.createElement('div');glass.className='panel-edge-glass';host.append(glass);}
- for(const e of [top,bottom]){e.setAttribute('aria-hidden','true');document.body.append(e);}
- let frame=0;function measure(){frame=0;if(innerWidth>=640)return;const head=document.querySelector('.head-bar>.head'),dock=document.querySelector('.side:not(.mobile-menu-open)>.brand');if(!head||!dock){top.hidden=bottom.hidden=true;return;}top.hidden=bottom.hidden=false;const h=head.getBoundingClientRect(),d=dock.getBoundingClientRect();top.style.height=Math.max(0,h.top+h.height/2)+'px';bottom.style.height=Math.max(0,innerHeight-d.top-d.height/2)+'px';}
- function schedule(){if(!frame)frame=requestAnimationFrame(measure);}
- addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);if(visualViewport){visualViewport.addEventListener('resize',schedule);visualViewport.addEventListener('scroll',schedule);}
- const observer=new MutationObserver(schedule);observer.observe(document.getElementById('root')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
- setTimeout(schedule,100);setTimeout(schedule,900);schedule();
+</style><script>(()=>{
+const NS='http://www.w3.org/2000/svg';let serial=0,raf=0;const records=new Map();
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.cssText='position:absolute;pointer-events:none;';const defs=document.createElementNS(NS,'defs');svg.append(defs);document.body.append(svg);
+function make(el){const id='source-edge-blur-'+serial++;const f=document.createElementNS(NS,'filter');f.id=id;f.setAttribute('x','0');f.setAttribute('y','0');f.setAttribute('width','1');f.setAttribute('height','1');f.setAttribute('color-interpolation-filters','sRGB');f.innerHTML='<feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blurred"/><feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="zone"/><feComposite in="blurred" in2="zone" operator="in" result="soft"/><feComposite in="SourceGraphic" in2="zone" operator="out" result="sharp"/><feMerge><feMergeNode in="sharp"/><feMergeNode in="soft"/></feMerge>';defs.append(f);const rec={id,f,img:f.querySelector('feImage'),key:''};records.set(el,rec);return rec;}
+function update(){raf=0;const on=innerWidth<640&&!document.querySelector('.side.mobile-menu-open');const head=document.querySelector('.head-bar>.head'),dock=document.querySelector('.side>.brand');if(!head||!dock)return;let hr=head.getBoundingClientRect(),dr=dock.getBoundingClientRect();let top=hr.top+hr.height/2,bottom=dr.top+dr.height/2;
+const els=document.querySelectorAll('.widget,.list-wrap>.list-card,.settings-results>.admin-panel');
+for(const el of els){let r=el.getBoundingClientRect(),rec=records.get(el);let active=on&&r.bottom>0&&r.top<innerHeight&&(r.top<top||r.bottom>bottom);if(!active){if(rec)el.style.removeProperty('filter');continue;}rec=rec||make(el);let h=Math.round(r.height),w=Math.round(r.width);if(!h||!w)continue;let a=Math.max(0,Math.min(h,top-r.top)),b=Math.max(0,Math.min(h,bottom-r.top));let key=[w,h,Math.round(a),Math.round(b)].join(',');if(key!==rec.key){rec.key=key;const mask=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient></defs><rect width="${w}" height="${a}" fill="url(#t)"/><rect y="${b}" width="${w}" height="${h-b}" fill="url(#b)"/></svg>`;rec.img.setAttribute('href','data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mask));}el.style.setProperty('filter',`url("#${rec.id}")`,'important');}
+for(const [el,rec] of records)if(!el.isConnected){rec.f.remove();records.delete(el);}
+}
+function schedule(){if(!raf)raf=requestAnimationFrame(update);}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);new MutationObserver(schedule).observe(document.getElementById('root'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});setTimeout(schedule,1000);schedule();
 })();
-</script>
-<style>
-.panel-edge-blur{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;isolation:auto;overflow:visible;}
-.panel-edge-glass{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
-/* Keep filter on an inner layer rather than the fixed edge-sampled host. */
-.panel-edge-blur--top>.panel-edge-glass{top:-80px;}
-.panel-edge-blur--bottom>.panel-edge-glass{bottom:-80px;}
-</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6143e6b5a53b94a',t:'MTc5NTgxNTEyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6143e6b5a53b94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a614446f5dadb94a',t:'MTc5NTgxNTM3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a614446f5dadb94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
