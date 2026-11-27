@@ -2,7 +2,7 @@
 <html lang="ru">
 <head><script>(()=>{function guard(){if(/^#\/?account(?:[/?]|$)/.test(location.hash))location.replace(location.href.split("#")[0]+"#/dashboard");}window.addEventListener("hashchange",guard);guard();})();</script><script>(()=>{function redirect(){if(/^#\/?online-chat(?:[/?]|$)/.test(location.hash))location.replace(location.href.split('#')[0]+'#/dashboard');}window.addEventListener('hashchange',redirect);redirect();})();</script>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <title>Панель управления — адаптивная сетка</title>
 <style>
@@ -8510,7 +8510,7 @@ body.menu-reordering,body.menu-reordering * {cursor:grabbing !important;user-sel
 :root body .order-view .request-status-bar {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
 
 </style>
-<meta name="theme-color" content="#1c1c1e"></head>
+<meta name="theme-color" content="#1c1c1e" media="(min-width:640px)"></head>
 <body>
 <div id="root"></div>
 <script>
@@ -9072,5 +9072,21 @@ body::before,body::after,
   min-height:var(--admin-first-natural-height,calc(274 * var(--unit)))!important;
  }
 }
-</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6140750fcf8b94a',t:'MTc5NTgxMjg3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6140750fcf8b94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</style><style>
+/* Mobile edge-to-edge trial: only the actual panels occlude content. */
+@media(max-width:639px){
+ html.natural-mobile body .shell.shell.shell.shell.shell .head-bar.head-bar.head-bar::before,
+ html.natural-mobile body .shell.shell.shell.shell.shell .head-bar.head-bar.head-bar::after,
+ html.natural-mobile body .shell.shell.shell.shell.shell .side.side.side::before,
+ html.natural-mobile body .shell.shell.shell.shell.shell .side.side.side::after{
+  content:none!important;display:none!important;
+ }
+ html.natural-mobile body .shell.shell.shell.shell.shell .head-bar.head-bar.head-bar{
+  background:transparent!important;box-shadow:none!important;
+ }
+ html.natural-mobile body .shell.shell.shell.shell.shell .side.side.side:not(.mobile-menu-open){
+  background:transparent!important;box-shadow:none!important;
+ }
+}
+</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a614128ebda3b94a',t:'MTc5NTgxMzMzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a614128ebda3b94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
