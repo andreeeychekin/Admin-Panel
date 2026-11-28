@@ -9173,7 +9173,7 @@ body::before,body::after,
 </style><style>@media(max-width:639px){html.natural-mobile body .shell.shell.shell.shell.shell .list-card.list-card,html.natural-mobile body .shell.shell.shell.shell.shell .list-card .queue-card-grid{--three-row-height:var(--grid-row-height,calc(152 * var(--unit)))!important;--natural-tile-height:var(--grid-row-height,calc(152 * var(--unit)))!important;}}</style>
 <script>
 (()=>{let pending=false;function set(e,k,v){if(e.style.getPropertyValue(k)!==v||e.style.getPropertyPriority(k)!=='important')e.style.setProperty(k,v,'important');}
- function align(){pending=false;document.querySelectorAll('.list-card .card-top input:not([type=checkbox]):not([type=radio]),.list-card .card-top select,.list-card .card-top button.btn').forEach(e=>{set(e,'padding-left','calc(12 * var(--unit))');set(e,'padding-right',e.matches('button.btn')?'calc(12 * var(--unit))':'calc(28 * var(--unit))');if(e.tagName==='SELECT')set(e,'background-position','right calc(12 * var(--unit)) center');});document.querySelectorAll('.list-card .faq-search-ico').forEach(e=>set(e,'right','calc(12 * var(--unit))'));}
+ function align(){pending=false;document.querySelectorAll('.list-card .card-top input:not([type=checkbox]):not([type=radio]),.list-card .card-top select,.list-card .card-top button.btn').forEach(e=>{set(e,'padding-left','calc(9 * var(--unit))');set(e,'padding-right',e.matches('button.btn')?'calc(9 * var(--unit))':'calc(25 * var(--unit))');if(e.tagName==='SELECT')set(e,'background-position','right calc(9 * var(--unit)) center');});document.querySelectorAll('.list-card .faq-search-ico').forEach(e=>set(e,'right','calc(9 * var(--unit))'));}
  function schedule(){if(!pending){pending=true;requestAnimationFrame(align);}}new MutationObserver(schedule).observe(document.getElementById('root'),{subtree:true,childList:true,attributes:true,attributeFilter:['style']});schedule();})();
 </script>
 
@@ -9218,11 +9218,27 @@ html.app-modal-active{overflow:hidden!important;}
 }
 </style>
 <script>
-(()=>{let frame=0;function fit(){frame=0;if(innerWidth>=1280||document.querySelector('.side.mobile-menu-open'))return;const dock=document.querySelector('.side');if(!dock)return;
+(()=>{let frame=0;const sizes=new Map();
+ function fit(){frame=0;if(innerWidth>=1280||document.querySelector('.side.mobile-menu-open'))return;const dock=document.querySelector('.side');if(!dock)return;
+ const width=document.documentElement.clientWidth;
+ const section=location.hash.split('?')[0];
+ document.querySelectorAll('.list-card .queue-card-grid,.list-card .content-grid').forEach((grid,index)=>{
+ if(getComputedStyle(grid).display!=='grid')return;
+ grid.classList.add('adaptive-fill-grid');const card=grid.closest('.list-card');
+ const key=section+'|'+width+'|'+index;
+ let value=sizes.get(key);
+ if(!value){const gap=parseFloat(getComputedStyle(grid).rowGap)||0;
+ const top=grid.getBoundingClientRect().top+scrollY;
  const bottom=dock.getBoundingClientRect().top-12;
- document.querySelectorAll('.list-card .queue-card-grid,.list-card .content-grid').forEach(grid=>{if(getComputedStyle(grid).display!=='grid')return;grid.classList.add('adaptive-fill-grid');const card=grid.closest('.list-card'),gap=parseFloat(getComputedStyle(grid).rowGap)||0;
- const top=grid.getBoundingClientRect().top+scrollY;const available=bottom-top;const row=Math.max(80,(available-gap*2)/3);const value=row.toFixed(3)+'px';if(card.style.getPropertyValue('--adaptive-fill-row')!==value)card.style.setProperty('--adaptive-fill-row',value);});}
- function schedule(){if(!frame)frame=requestAnimationFrame(fit);}addEventListener('resize',schedule);addEventListener('hashchange',()=>setTimeout(schedule,200));new MutationObserver(schedule).observe(document.getElementById('root'),{childList:true,subtree:true});setTimeout(schedule,1200);schedule();})();
+ value=Math.max(80,(bottom-top-gap*2)/3).toFixed(3)+'px';sizes.set(key,value);}
+ if(card.style.getPropertyValue('--adaptive-fill-row')!==value)card.style.setProperty('--adaptive-fill-row',value);
+ });}
+ function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+ let lastWidth=document.documentElement.clientWidth;
+ addEventListener('resize',()=>{const width=document.documentElement.clientWidth;if(width!==lastWidth){lastWidth=width;schedule();}});
+ addEventListener('hashchange',()=>setTimeout(schedule,200));
+ new MutationObserver(schedule).observe(document.getElementById('root'),{childList:true,subtree:true});
+ setTimeout(schedule,1200);schedule();})();
 </script>
 <style>
 @media(max-width:1279px){
@@ -9245,5 +9261,44 @@ html.app-modal-active{overflow:hidden!important;}
   height:var(--adaptive-fill-row)!important;min-height:var(--adaptive-fill-row)!important;max-height:var(--adaptive-fill-row)!important;box-sizing:border-box!important;align-self:stretch!important;
  }
 }
-</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61878a368d33d4a',t:'MTc5NTg1OTQ1Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61878a368d33d4a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</style><style>
+/* Shared 9u inset for list-grid cards; viewport geometry remains unchanged. */
+:root body .shell.shell.shell.shell.shell .list-card.list-card .list-scroll .mod-item.mod-item,
+:root body .shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile.tile {
+ padding:calc(9 * var(--unit))!important;
+}
+:root body .shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile>.dots {
+ top:calc(9 * var(--unit))!important;right:calc(9 * var(--unit))!important;
+}
+:root body .shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .content-tile-caption,
+:root body .shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .catalog-folder-caption {
+ left:calc(9 * var(--unit))!important;right:calc(9 * var(--unit))!important;bottom:calc(9 * var(--unit))!important;
+}
+</style><style>
+/* Caption backing: 6u outer inset + 3u inner inset = 9u to text. */
+:root body .shell.shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .content-tile-caption,
+:root body .shell.shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .catalog-folder-caption,
+:root body .shell.shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .cap {
+ left:calc(6 * var(--unit))!important;
+ right:calc(6 * var(--unit))!important;
+ bottom:calc(6 * var(--unit))!important;
+ padding-left:calc(3 * var(--unit))!important;
+ padding-right:calc(3 * var(--unit))!important;
+ padding-bottom:calc(3 * var(--unit))!important;
+}
+</style><style>
+/* Tile corner actions match caption backing's 6u outer inset. */
+:root body .shell.shell.shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .dots.dots{
+ top:calc(6 * var(--unit))!important;right:calc(6 * var(--unit))!important;left:auto!important;
+}
+:root body .shell.shell.shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .nav-order-grip.nav-order-grip{
+ top:calc(6 * var(--unit))!important;left:calc(6 * var(--unit))!important;right:auto!important;
+}
+</style><style>
+:root body .shell.shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .content-tile-caption,
+:root body .shell.shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .catalog-folder-caption,
+:root body .shell.shell.shell.shell.shell.shell .list-card.list-card .list-scroll .tile .cap {
+ padding-top:calc(3 * var(--unit))!important;
+}
+</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a618965acb453d4a',t:'MTc5NTg2MDY3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a618965acb453d4a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
