@@ -9849,24 +9849,7 @@ html.design-modal-open .shell{pointer-events:auto!important;}
  width:100%!important;max-width:100%!important;
  }
 }
-</style><script>(()=>{
- const saved=new Map();let frame=0;
- function restore(){for(const [el,old] of saved){if(old.value)el.style.setProperty('filter',old.value,old.priority);else el.style.removeProperty('filter');el.classList.remove('isolated-modal-source');}saved.clear();}
- function sync(){frame=0;restore();
- const dialogs=[...document.querySelectorAll('[role="dialog"],[aria-modal="true"]')].filter(e=>!e.classList.contains('site-preview')&&e.getClientRects().length);
- const layers=[...new Set(dialogs.map(dialog=>dialog.closest('.pop-scrim,.widget-chart-overlay,.app-modal-layer')||dialog))];
- if(!layers.length)return;
- function containsModal(el){return layers.some(layer=>el===layer||el.contains(layer));}
- function mark(el){if(layers.some(layer=>layer===el||layer.contains(el)))return;
- if(containsModal(el)){[...el.children].forEach(mark);return;}
- saved.set(el,{value:el.style.getPropertyValue('filter'),priority:el.style.getPropertyPriority('filter')});el.classList.add('isolated-modal-source');el.style.setProperty('filter','blur(4px)','important');}
- document.querySelectorAll('.shell').forEach(mark);
- layers.forEach(layer=>{layer.style.setProperty('z-index','10000','important');layer.style.setProperty('border-radius','0','important');layer.style.setProperty('background','transparent','important');layer.style.setProperty('backdrop-filter','none','important');layer.style.setProperty('-webkit-backdrop-filter','none','important');});
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
- new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});addEventListener('resize',schedule);schedule();
-})();
-</script><style>
+</style><style>
 :root body .shell.shell.shell.shell.shell.shell.shell.shell.shell.shell .head-bar>.head.head.head.head:has(.dashboard-header-edit){background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;}
 </style><style>
 :root body .shell.shell.shell.shell.shell.shell.shell.shell.shell.shell .widgets .w-ctl.w-x,
@@ -10027,23 +10010,7 @@ html.modal-scroll-locked .dir-pop.dir-pop.dir-pop{
  max-height:calc(var(--locked-modal-height) - 32px)!important;
 }
 html.modal-scroll-locked [role=dialog] *{overscroll-behavior:contain;}
-</style><script>(()=>{
- let locked=false,scrollX0=0,scrollY0=0,oldBody='',oldHeight='',frame=0;
- const visible=()=>[...document.querySelectorAll('[role="dialog"],[aria-modal="true"]')].filter(e=>e.getClientRects().length);
- function update(){frame=0;const ds=visible(),active=ds.length>0;
- ds.forEach(d=>{if(d.matches('.dir-pop,.widget-chart-dialog')&&!d.dataset.stableOpenHeight){const h=d.getBoundingClientRect().height;if(h>0){d.dataset.stableOpenHeight=String(h);d.style.setProperty('height',h+'px','important');}}});
- if(active&&!locked){locked=true;scrollX0=scrollX;scrollY0=scrollY;oldBody=document.body.getAttribute('style');oldHeight=document.documentElement.style.getPropertyValue('--locked-modal-height');document.documentElement.style.setProperty('--locked-modal-height',Math.min(innerHeight,window.visualViewport?.height||innerHeight)+'px');document.body.style.setProperty('overflow','hidden','important');document.documentElement.classList.add('modal-scroll-locked');}
- if(!active&&locked){locked=false;document.documentElement.classList.remove('modal-scroll-locked');if(oldBody===null)document.body.removeAttribute('style');else document.body.setAttribute('style',oldBody);if(oldHeight)document.documentElement.style.setProperty('--locked-modal-height',oldHeight);else document.documentElement.style.removeProperty('--locked-modal-height');scrollTo(scrollX0,scrollY0);}
- }
- const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
- new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
- let lastY=0;
- document.addEventListener('touchstart',e=>{lastY=e.touches[0]?.clientY||0},{passive:true,capture:true});
- function block(e,dy){if(!locked)return;if(e.type==='touchmove'&&Math.abs(dy)<8)return;if(e.target.closest('input,textarea,select,[role="switch"],.user-access-switch,.company-switch'))return;const target=e.target.closest('[role="dialog"],[aria-modal="true"],.select-popup-shell,.period-picker');if(!target){e.preventDefault();return;}let node=e.target;while(node&&node!==document.body){const st=getComputedStyle(node);if(/auto|scroll/.test(st.overflowY)&&node.scrollHeight>node.clientHeight+1){if((dy>0&&node.scrollTop<node.scrollHeight-node.clientHeight-1)||(dy<0&&node.scrollTop>0))return;}if(node===target)break;node=node.parentElement;}e.preventDefault();}
- document.addEventListener('touchmove',e=>{const y=e.touches[0]?.clientY||lastY;block(e,lastY-y);lastY=y},{passive:false,capture:true});
- document.addEventListener('wheel',e=>block(e,e.deltaY),{passive:false,capture:true});schedule();
-})();
-</script><style>
+</style><style>
 :root body #time-settings-dialog#time-settings-dialog form,
 :root body #time-settings-dialog#time-settings-dialog label{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}
 :root body #time-settings-dialog#time-settings-dialog label{
@@ -10118,7 +10085,7 @@ html.modal-scroll-locked .legacy-modal-blur-plane::after{
  display:none!important;content:none!important;background:none!important;
  box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
-</style><script>(()=>{let queued=false;function scan(){queued=false;if(!document.documentElement.classList.contains('modal-scroll-locked'))return;document.querySelectorAll('.shell,.shell *').forEach(el=>{if(el.classList.contains('legacy-modal-blur-plane'))return;for(const pseudo of ['::before','::after']){const st=getComputedStyle(el,pseudo);if(st.content!=='none'&&st.display!=='none'&&((st.backdropFilter&&st.backdropFilter!=='none')||(st.webkitBackdropFilter&&st.webkitBackdropFilter!=='none'))){el.classList.add('legacy-modal-blur-plane');break;}}});}new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(scan)}}).observe(document.body,{childList:true,subtree:true});})();</script><style>
+</style><style>
 /* No fading masks or opaque footer overlays inside modal content. */
 :root body [role=dialog][role=dialog][role=dialog],
 :root body [role=dialog][role=dialog][role=dialog] .dir-pop-body,
@@ -10189,13 +10156,7 @@ html.modal-scroll-locked .pop-scrim.pop-scrim.pop-scrim.pop-scrim{
 :root body .shopper-action-popup.shopper-action-popup .shopper-popup-feed::after{
  content:none!important;display:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
-</style><script>(()=>{let frame=0;const altered=new Map();function sync(){frame=0;
- for(const [el,old] of altered){if(old)el.style.setProperty('filter',old);else el.style.removeProperty('filter');el.classList.remove('covered-modal');}altered.clear();
- const ds=[...document.querySelectorAll('[role="dialog"],[aria-modal="true"]')].filter(e=>e.getClientRects().length&&!e.classList.contains('site-preview'));
- const top=ds.at(-1);if(!top)return;
- for(const d of ds){if(d===top||d.contains(top)||top.contains(d))continue;altered.set(d,d.style.getPropertyValue('filter'));d.classList.add('covered-modal');d.style.setProperty('filter','blur(4px) brightness(.6)','important');}
-}function queue(){if(!frame)frame=requestAnimationFrame(sync)}new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});queue();})();
-</script><style>
+</style><style>
 /* Logo artwork is fully contained above, never behind, the company caption. */
 :root body .shell.shell.shell.shell.shell.shell.shell.shell.shell.shell .company-tile .content-tile-open{
  position:absolute!important;inset:0 0 calc(68 * var(--unit))!important;
@@ -10340,7 +10301,7 @@ html.modal-scroll-locked body .pop-scrim.pop-scrim.pop-scrim.pop-scrim.pop-scrim
 html.modal-scroll-locked body .widget-chart-overlay.widget-chart-overlay.widget-chart-overlay{
  top:0!important;bottom:0!important;height:100%!important;max-height:none!important;
 }
-</style><script>(()=>{let backdrop=null,queued=false;function sync(){queued=false;const active=[...document.querySelectorAll('[role="dialog"],[aria-modal="true"],dialog[open]')].some(e=>!e.classList.contains('site-preview')&&e.getClientRects().length);if(active){if(!backdrop){backdrop=document.createElement('div');backdrop.id='unified-modal-backdrop';backdrop.setAttribute('aria-hidden','true');document.body.append(backdrop);}}else if(backdrop){backdrop.remove();backdrop=null;}}new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(sync);}}).observe(document.body,{childList:true,subtree:true});sync();})();</script><style>
+</style><style>
 </style><style>
 /* Keep the root document in its normal coordinate system on iOS. */
 html.modal-scroll-locked.modal-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important;}
@@ -10348,5 +10309,20 @@ html.modal-scroll-locked.modal-scroll-locked{overflow:hidden!important;overscrol
  position:fixed!important;inset:0!important;width:100%!important;height:100lvh!important;
  min-height:100%!important;max-height:none!important;
 }
-</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ab4086f1f992f',t:'MTc5NTg4Mjg2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ab4086f1f992f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</style><style>
+/* Restored from the approved chart-backdrop version (dark neutral). */
+:root:root:root:root:root body .pop-scrim,
+:root:root:root:root:root body .app-modal-layer,
+:root:root:root:root:root body .widget-chart-overlay{
+ background:transparent!important;background-image:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:none!important;border-radius:0!important;
+}
+html.design-modal-open body>.shell,
+html.design-modal-open #root>.shell{
+ filter:blur(4px) brightness(.5)!important;
+}
+html.design-modal-open .shell{pointer-events:none!important;}
+html.app-modal-active{overflow-y:auto!important;}
+</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61abcf1ae6a992f',t:'MTc5NTg4MzIyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61abcf1ae6a992f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
