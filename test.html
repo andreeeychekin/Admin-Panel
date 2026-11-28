@@ -9141,5 +9141,48 @@ body::before,body::after,
  addEventListener('hashchange',()=>{document.documentElement.classList.remove('mobile-nav-active');requestAnimationFrame(()=>window.scrollTo(0,0));});
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6145cee0991b94a',t:'MTc5NTgxNjM3OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6145cee0991b94a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<style>
+/* List sections: retain individual cards/controls, remove shared surface and inset. */
+:root body .shell.shell.shell.shell .content.content .list-wrap>.card.list-card.list-card {
+ background:transparent!important;background-image:none!important;
+ border:0!important;box-shadow:none!important;
+ padding:0!important;border-radius:0!important;
+}
+:root body .shell.shell.shell.shell .content.content .list-wrap>.card.list-card.list-card::before,
+:root body .shell.shell.shell.shell .content.content .list-wrap>.card.list-card.list-card::after {
+ content:none!important;display:none!important;
+}
+:root body .shell.shell.shell.shell .content.content .list-wrap>.card.list-card.list-card>.card-inner-scroll{
+ padding-left:0!important;padding-right:0!important;
+ background:transparent!important;
+}
+</style><style>
+:root body .shell.shell.shell.shell .content.content .list-wrap.page-scroll-surface{border-radius:0!important;}
+</style><style>
+@media(max-width:639px){
+ html.natural-mobile body .shell.shell.shell.shell.shell .main.main,
+ html.natural-mobile body .shell.shell.shell.shell.shell .content.content.content,
+ html.natural-mobile body .shell.shell.shell.shell.shell .list-wrap.page-scroll-surface,
+ html.natural-mobile body .shell.shell.shell.shell.shell .list-wrap>.card.list-card.list-card,
+ html.natural-mobile body .shell.shell.shell.shell.shell .list-card.list-card>.card-inner-scroll.card-inner-scroll,
+ html.natural-mobile body .shell.shell.shell.shell.shell .list-card.list-card .list-scroll.list-scroll{
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  flex:0 0 auto!important;
+ }
+}
+</style><style>@media(max-width:639px){html.natural-mobile body .shell.shell.shell.shell.shell .list-card.list-card,html.natural-mobile body .shell.shell.shell.shell.shell .list-card .queue-card-grid{--three-row-height:var(--grid-row-height,calc(152 * var(--unit)))!important;--natural-tile-height:var(--grid-row-height,calc(152 * var(--unit)))!important;}}</style>
+<script>
+(()=>{let pending=false;function set(e,k,v){if(e.style.getPropertyValue(k)!==v||e.style.getPropertyPriority(k)!=='important')e.style.setProperty(k,v,'important');}
+ function align(){pending=false;document.querySelectorAll('.list-card .card-top input:not([type=checkbox]):not([type=radio]),.list-card .card-top select').forEach(e=>{set(e,'padding-left','calc(12 * var(--unit))');set(e,'padding-right','calc(28 * var(--unit))');if(e.tagName==='SELECT')set(e,'background-position','right calc(12 * var(--unit)) center');});document.querySelectorAll('.list-card .faq-search-ico').forEach(e=>set(e,'right','calc(12 * var(--unit))'));}
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(align);}}new MutationObserver(schedule).observe(document.getElementById('root'),{subtree:true,childList:true,attributes:true,attributeFilter:['style']});schedule();})();
+</script>
+
+<script>
+(()=>{let frame=0;function write(e,k,v){if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important');}
+ function fit(){frame=0;if(innerWidth<1280)return;const side=document.querySelector('.side');if(!side)return;const bottom=side.getBoundingClientRect().bottom;
+ document.querySelectorAll('.list-card .queue-card-grid,.list-card .five-grid').forEach(grid=>{const card=grid.closest('.list-card'),scroll=grid.closest('.list-scroll');if(!card||!scroll)return;const gap=parseFloat(getComputedStyle(grid).rowGap)||0;const height=Math.max(0,bottom-grid.getBoundingClientRect().top);const row=Math.max(0,(height-2*gap)/3);
+ write(card,'--three-row-height',row.toFixed(3)+'px');write(grid,'grid-auto-rows',row.toFixed(3)+'px');write(grid,'grid-template-rows','none');write(scroll,'height',height.toFixed(3)+'px');write(scroll,'min-height',height.toFixed(3)+'px');write(scroll,'max-height',height.toFixed(3)+'px');write(scroll,'flex','0 0 auto');});}
+ function schedule(){if(!frame)frame=requestAnimationFrame(fit);}addEventListener('resize',schedule);addEventListener('hashchange',schedule);new MutationObserver(schedule).observe(document.getElementById('root'),{subtree:true,childList:true});setTimeout(schedule,200);setTimeout(schedule,1000);schedule();})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61867d64e973d4a',t:'MTc5NTg1ODc2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61867d64e973d4a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
