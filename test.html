@@ -10364,5 +10364,29 @@ html.design-modal-open body .shell.shell.shell.shell.shell.shell.shell.shell:has
 }
 </style><script>(()=>{let frame=0;const marked=new Set();function sync(){frame=0;marked.forEach(e=>e.classList.remove('inline-dialog-background'));marked.clear();document.querySelectorAll('.shell').forEach(shell=>{const dialogs=[...shell.querySelectorAll('[role="dialog"],[aria-modal="true"]')].filter(e=>e.getClientRects().length);if(!dialogs.length)return;const layers=[...new Set(dialogs.map(d=>d.closest('.pop-scrim,.app-modal-layer')||d))];function visit(el){if(layers.some(l=>l===el||l.contains(el)))return;if(layers.some(l=>el.contains(l))){[...el.children].forEach(visit);return;}el.classList.add('inline-dialog-background');marked.add(el);}[...shell.children].forEach(visit);});}function schedule(){if(!frame)frame=requestAnimationFrame(sync)}new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});schedule();})();</script><style>
 html.design-modal-open #root>.shell.shell:has([role=dialog]),html.design-modal-open #root>.shell.shell:has([aria-modal=true]),html.design-modal-open body>.shell.shell:has([role=dialog]){filter:none!important;}
-</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ae720dbea992f',t:'MTc5NTg4NDk1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ae720dbea992f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</style><style>
+/* Dialogs with a Cancel action must not have a redundant header close button. */
+:root:root:root:root:root body .dialog-has-cancel button[aria-label="Закрыть"],
+:root:root:root:root:root body .dialog-has-cancel button[aria-label="Закрыть окно"],
+:root:root:root:root:root body .dialog-has-cancel .dir-pop-head>.w-ctl,
+:root:root:root:root:root body .dialog-has-cancel .dialog-close{
+ display:none!important;
+}
+</style><script>(()=>{let queued=false;function sync(){queued=false;document.querySelectorAll('[role="dialog"],dialog').forEach(dialog=>{const cancel=[...dialog.querySelectorAll('button')].some(button=>button.closest('[role="dialog"],dialog')===dialog&&/^Отмен(?:а|ить)(?:\s|$)/i.test(button.textContent.trim()));dialog.classList.toggle('dialog-has-cancel',cancel);});}function schedule(){if(!queued){queued=true;requestAnimationFrame(sync)}}new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});schedule();})();</script><style>
+/* Moderation preview has a single scroll surface; no bottom panel covers the page. */
+:root:root:root body .site-preview.site-preview.site-preview.site-preview.site-preview{
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+ -webkit-overflow-scrolling:touch;
+}
+:root:root:root body .site-preview.site-preview.site-preview.site-preview.site-preview .site-preview-scroll{
+ position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;
+ max-height:none!important;overflow:visible!important;padding-bottom:0!important;
+}
+:root:root:root body .site-preview.site-preview.site-preview.site-preview.site-preview .preview-moderation-island.preview-moderation-island{
+ position:relative!important;inset:auto!important;left:auto!important;right:auto!important;
+ top:auto!important;bottom:auto!important;transform:none!important;
+ margin:16px auto calc(16px + env(safe-area-inset-bottom,0px))!important;
+ max-width:calc(100% - 32px)!important;z-index:1!important;
+}
+</style><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61af755cf0a992f',t:'MTc5NTg4NTYxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61af755cf0a992f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
